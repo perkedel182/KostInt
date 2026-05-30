@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KostInt | Profil Pengguna</title>
+    
+    <link rel="stylesheet" href="css/profil_penyewa.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        .app-brand {
+            color: #3b82f6 !important; 
+            font-weight: 700;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            margin-left: 10px;
+        }
+
+        .content-section {
+            display: none; 
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .content-section.active {
+            display: block; 
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* CSS KHUSUS KARTU RIWAYAT PICKUP */
+        .pickup-history-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            background: #fff;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .danger-zone {
+            border: 1px solid #fecaca;
+            background-color: #fef2f2;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .btn-danger {
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+        .btn-danger:hover {
+            background-color: #dc2626;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="profile-page-container">
+        
+        <header class="top-navbar">
+            <div class="app-brand">
+                KostInt 
+            </div>
+        </header>
+
+        <main class="profile-main-content">
+            
+            <div class="profile-sidebar">
+                <div class="profile-info-compact">
+                    <div class="profile-photo-container">
+                        <img src="https://www.w3schools.com/howto/img_avatar.png" alt="Foto Profil" class="profile-photo-img">
+                    </div>
+                    <p class="profile-name-text" id="sidebar-name">Memuat...</p>
+                    <p class="profile-email-text" id="sidebar-email">Memuat...</p>
+                </div>
+                
+                <nav class="profile-nav">
+                    <a href="#" class="nav-item active-nav-item" onclick="switchTab('tab-informasi', this)">
+                        <span class="nav-icon"><i class="fa-solid fa-user"></i></span> Informasi Pribadi
+                    </a>
+                    <a href="#" class="nav-item" onclick="switchTab('tab-riwayat', this)">
+                        <span class="nav-icon"><i class="fa-solid fa-list-alt"></i></span> Riwayat Pemesanan
+                    </a>
+                    <a href="#" class="nav-item" onclick="switchTab('tab-pengaturan', this)">
+                        <span class="nav-icon"><i class="fa-solid fa-cog"></i></span> Pengaturan Akun
+                    </a>
+                </nav>
+
+                <a href="#" class="logout-btn">
+                    <span class="nav-icon">🚪</span> Keluar
+                </a>
+            </div>
+
+            <div class="profile-content-area">
+                
+                <div id="tab-informasi" class="content-section active">
+                    <h3>Informasi Pribadi</h3>
+                    <form id="formProfile" class="profile-form">
+                        <div class="form-grid-2col">
+                            <div class="form-group static-input-group">
+                                <label for="full-name">Nama Lengkap</label>
+                                <input type="text" id="full-name" required>
+                            </div>
+                            <div class="form-group static-input-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            <div class="form-group static-input-group">
+                                <label for="phone">Nomor Telepon</label>
+                                <input type="tel" id="phone" required>
+                            </div>
+                            <div class="form-group static-input-group">
+                                <label for="address">Alamat</label>
+                                <input type="text" id="address" required>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-edit-profile">Simpan Perubahan Profil</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="tab-riwayat" class="content-section">
+                    <h3>Riwayat Pesanan</h3>
+                    <p style="color: gray; margin-bottom: 20px;">Pantau status penjemputan barang Anda secara real-time di sini.</p>
+                    
+                    <div id="listPickupHistory">
+                        <p style="color: gray;">Memuat data riwayat...</p>
+                    </div>
+                </div>
+
+                <div id="tab-pengaturan" class="content-section">
+                    <h3>Pengaturan Akun</h3>
+                    <div class="danger-zone">
+                        <h4 style="color: #dc2626; margin-top: 0;">Danger Zone (Zona Berbahaya)</h4>
+                        <p style="color: #475569;">Jika Anda menghapus akun, semua data pribadi dan riwayat pemesanan Anda akan terhapus secara permanen dari sistem KostInt. Tindakan ini tidak dapat dibatalkan.</p>
+                        <button type="button" onclick="hapusAkunPermanen()" class="btn-danger">
+                            <i class="fa-solid fa-trash-alt"></i> Hapus Akun Saya Permanen
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Jelajahi</h4>
+                    <p>Kost</p>
+                    <p>Apartemen</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Mitra</h4>
+                    <p>Daftarkan Properti Anda</p>
+                    <p>Panduan Mitra</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Perusahaan</h4>
+                    <p>Tentang Kami</p>
+                    <p>Karir</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Bantuan</h4>
+                    <p>Pusat Bantuan</p>
+                    <p>Kebijakan Privasi</p>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        const API_PROFILE = "php/api_profile.php";
+        const API_PICKUP = "php/api_pickup.php"; // API untuk Riwayat
+
+        function switchTab(tabId, clickedElement) {
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(sec => sec.classList.remove('active'));
+            
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(nav => nav.classList.remove('active-nav-item'));
+            
+            document.getElementById(tabId).classList.add('active');
+            clickedElement.classList.add('active-nav-item');
+        }
+
+        async function LoadProfile() {
+    try {
+        const response = await fetch(API_PROFILE);
+        const result = await response.json();
+
+        if (result.status === "success") {
+            const user = result.data;
+            // Isi form profil
+            document.getElementById('full-name').value = user.nama_lengkap;
+            document.getElementById('email').value = user.email;
+            
+            // Render Riwayat Pickup (Contoh)
+            const listPickup = document.getElementById('listPickupHistory');
+            listPickup.innerHTML = ''; // Bersihkan loading
+            
+            result.history_pickup.forEach(item => {
+                listPickup.innerHTML += `
+                    <div class="pickup-card">
+                        <span>Status: ${item.status}</span>
+                        <p>Barang: ${item.nama_barang}</p>
+                    </div>
+                `;
+            });
+        }
+    } catch (error) {
+        console.error("Gagal sinkronisasi data:", error);
+    }
+}
+
+        // --- FUNGSI BARU: MENGAMBIL RIWAYAT MYPICKUP ---
+        async function loadPickupHistory() {
+            try {
+                const response = await fetch(API_PICKUP);
+                const result = await response.json();
+                const list = document.getElementById('listPickupHistory');
+                list.innerHTML = ''; 
+                
+                if (result.data.length === 0) {
+                    list.innerHTML = '<p style="color: gray;">Belum ada pesanan MyPickUp.</p>';
+                    return;
+                }
+
+                result.data.forEach(item => {
+                    let badgeColor = item.status === 'Selesai' ? '#10b981' : '#f59e0b';
+                    let statusLabel = item.status === 'Selesai' ? 'Selesai' : item.status;
+
+                    list.innerHTML += `
+                        <div class="pickup-history-card">
+                            <span style="background-color: ${badgeColor}; color: white; padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: bold; display: inline-block; margin-bottom: 15px;">Status: ${statusLabel}</span>
+                            <h4 style="margin: 0 0 10px 0; font-size: 18px; color: #1e293b;">📦 ${item.barang}</h4>
+                            <p style="margin: 5px 0; font-size: 14px; color: #64748b;"><strong>Pemesan:</strong> ${item.nama_user}</p>
+                            <p style="margin: 5px 0 20px 0; font-size: 14px; color: #64748b;"><strong>Lokasi:</strong> ${item.titik_jemput}</p>
+
+                            <div style="display: flex; gap: 10px;">
+                                <button onclick="selesaikanPesanan(${item.id})" style="flex: 1; background-color: #10b981; color: white; border: none; padding: 10px; border-radius: 6px; font-weight: bold; cursor: pointer;">Tandai Selesai</button>
+                                <button onclick="hapusPesanan(${item.id})" style="flex: 1; background-color: #ef4444; color: white; border: none; padding: 10px; border-radius: 6px; font-weight: bold; cursor: pointer;">Batalkan</button>
+                            </div>
+                        </div>
+                    `;
+                });
+            } catch (error) {
+                console.error("Gagal load data pickup:", error);
+                document.getElementById('listPickupHistory').innerHTML = '<p style="color: red;">Gagal terhubung ke database MyPickUp.</p>';
+            }
+        }
+
+        // Update Status Riwayat
+        async function selesaikanPesanan(id) {
+            if(confirm("Apakah pesanan ini sudah selesai diantar?")) {
+                try {
+                    const payload = { status: 'Selesai' }; 
+                    const response = await fetch(`${API_PICKUP}?id=${id}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const result = await response.json();
+                    alert(result.message);
+                    loadPickupHistory(); 
+                } catch (error) { alert("Gagal mengupdate status."); }
+            }
+        }
+
+        // Hapus Riwayat
+        async function hapusPesanan(id) {
+            if(confirm("Apakah kamu yakin ingin membatalkan pesanan ini?")) {
+                try {
+                    const response = await fetch(`${API_PICKUP}?id=${id}`, { method: 'DELETE' });
+                    const result = await response.json();
+                    alert(result.message);
+                    loadPickupHistory(); 
+                } catch (error) { alert("Gagal membatalkan pesanan."); }
+            }
+        }
+
+        document.getElementById('formProfile').addEventListener('submit', async function(e) {
+            e.preventDefault(); 
+            const payload = {
+                nama_lengkap: document.getElementById('full-name').value,
+                email: document.getElementById('email').value,
+                no_telepon: document.getElementById('phone').value,
+                alamat: document.getElementById('address').value
+            };
+            try {
+                const response = await fetch(API_PROFILE, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+                alert(result.message);
+                loadProfile(); 
+            } catch (error) {
+                alert("Gagal menyimpan profil.");
+            }
+        });
+
+        async function hapusAkunPermanen() {
+            if(confirm("PERINGATAN: Apakah Anda yakin ingin menghapus akun ini secara permanen?")) {
+                if(confirm("Tindakan ini tidak dapat dibatalkan. Lanjutkan?")) {
+                    try {
+                        const response = await fetch(API_PROFILE, { method: 'DELETE' });
+                        const result = await response.json();
+                        alert(result.message);
+                        window.location.href = "login.html"; 
+                    } catch (error) { alert("Gagal menghapus akun."); }
+                }
+            }
+        }
+
+        // Jalankan kedua fungsi get saat halaman dimuat
+        window.onload = function() {
+            loadProfile();
+            loadPickupHistory();
+        };
+    </script>
+</body>
+</html>

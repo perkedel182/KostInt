@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard User - KostIn</title>
+    <link rel="stylesheet" href="css/dsb_mobil.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-brand">
+            <h2>KostIn<span>admin</span></h2>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <li><a href="trans-mp.html" class="active"><i class="fas fa-th-large"></i> Trasaksi Mypickup</a></li>
+            <li><a href="trans-kost.html"><i class="fas fa-home"></i> Transaksi Kost</a></li>
+            <li><a href="#"><i class="fas fa-inbox"></i> Pesanan Masuk</a></li>
+            <li><a href="trans-chat.html"><i class="fas fa-comment-alt"></i> Chat </a></li>
+            <li><a href="#"><i class="fas fa-wallet"></i> Keuangan </a></li>
+            <li><a href="#"><i class="fas fa-cog"></i> Pengaturan</a></li>
+        </ul>
+
+        <div class="sidebar-logout">
+            <a href="index.html"><i class="fas fa-sign-out-alt"></i> Keluar</a>
+        </div>
+    </div>
+
+    <main class="main-content">
+        
+        <header class="top-bar">
+            <div class="page-title">
+                <h1>Data Transaksi</h1>
+                <p>Pantau semua pesanan masuk dan riwayat sewa.</p>
+            </div>
+            <div class="search-box">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" placeholder="Cari Order ID atau Nama...">
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue"><i class="fa-solid fa-wallet"></i></div>
+                <div class="stat-info">
+                    <p>Total Pendapatan</p>
+                    <h3>IDR 45.2 Jt</h3>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange"><i class="fa-solid fa-clock"></i></div>
+                <div class="stat-info">
+                    <p>Menunggu Bayar</p>
+                    <h3>12 Order</h3>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green"><i class="fa-solid fa-check-circle"></i></div>
+                <div class="stat-info">
+                    <p>Sewa Selesai</p>
+                    <h3>52 Order</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="surface-card">
+            <div class="card-header">
+                <h3>Daftar Pesanan Terbaru</h3>
+                <div class="actions">
+                    <button class="btn-filter"><i class="fa-solid fa-filter"></i> Filter</button>
+                    <button class="btn-export"><i class="fa-solid fa-download"></i> Export CSV</button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Pelanggan</th>
+                            <th>Unit Mobil</th>
+                            <th>Tanggal Sewa</th>
+                            <th>Status</th>
+                            <th>Total</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="id-col">#TRX-8829</td>
+                            <td>
+                                <div class="user-cell">
+                                    <span class="user-name">Budi Santoso</span>
+                                    <span class="user-sub">0812-3456-7890</span>
+                                </div>
+                            </td>
+                            <td>Toyota Avanza</td>
+                            <td>18 Des - 20 Des</td>
+                            <td><span class="badge warning">Menunggu</span></td>
+                            <td class="amount">Rp 180.000</td>
+                            <td>
+                                <button class="btn-icon view"><i class="fa-solid fa-eye"></i></button>
+                                <button class="btn-icon edit"><i class="fa-solid fa-pen"></i></button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td class="id-col">#TRX-8825</td>
+                            <td>
+                                <div class="user-cell">
+                                    <span class="user-name">Siti Aminah</span>
+                                    <span class="user-sub">0819-0001-2222</span>
+                                </div>
+                            </td>
+                            <td>Daihatsu Xenia</td>
+                            <td>16 Des - 19 Des</td>
+                            <td><span class="badge active">Berjalan</span></td>
+                            <td class="amount">Rp 330.000</td>
+                            <td>
+                                <button class="btn-icon view"><i class="fa-solid fa-eye"></i></button>
+                                <button class="btn-icon edit"><i class="fa-solid fa-pen"></i></button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td class="id-col">#TRX-7710</td>
+                            <td>
+                                <div class="user-cell">
+                                    <span class="user-name">Rahmat Hidayat</span>
+                                    <span class="user-sub">0857-7777-8888</span>
+                                </div>
+                            </td>
+                            <td>Innova Reborn</td>
+                            <td>10 Des - 12 Des</td>
+                            <td><span class="badge success">Selesai</span></td>
+                            <td class="amount">Rp 900.000</td>
+                            <td>
+                                <button class="btn-icon view"><i class="fa-solid fa-eye"></i></button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td class="id-col">#TRX-6652</td>
+                            <td>
+                                <div class="user-cell">
+                                    <span class="user-name">Joko Anwar</span>
+                                    <span class="user-sub">0812-9999-1111</span>
+                                </div>
+                            </td>
+                            <td>Honda Brio</td>
+                            <td>05 Des - 06 Des</td>
+                            <td><span class="badge danger">Dibatalkan</span></td>
+                            <td class="amount">Rp 300.000</td>
+                            <td>
+                                <button class="btn-icon delete"><i class="fa-solid fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <span>Menampilkan 1-4 dari 50 data</span>
+                <div class="page-nav">
+                    <button disabled>&lt;</button>
+                    <button class="active">1</button>
+                    <button>2</button>
+                    <button>3</button>
+                    <button>&gt;</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+    </section>
+    </div>
+
+</body>
+</html>

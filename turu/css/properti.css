@@ -1,0 +1,190 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #f4f7fa;
+    color: #333;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+header h1 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+header p {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.main-content {
+    display: flex;
+    gap: 20px;
+}
+
+.column-left { flex: 2; }
+.column-right { flex: 1.2; }
+
+/* Styling Card */
+.card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.card h3 {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+/* Form Elements */
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+input[type="text"], 
+input[type="number"], 
+select, 
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+.row {
+    display: flex;
+    gap: 15px;
+}
+
+.row .form-group {
+    flex: 1;
+}
+
+/* Input Harga */
+.input-price {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.input-price span {
+    background: #f0f0f0;
+    padding: 10px 15px;
+    font-weight: bold;
+    font-size: 14px;
+    border-right: 1px solid #ddd;
+}
+
+.input-price input {
+    border: none;
+}
+
+/* Upload Box */
+.upload-box {
+    border: 2px dashed #ccd3d9;
+    border-radius: 8px;
+    padding: 30px;
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.upload-icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.photo-previews {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.preview-box {
+    width: 60px;
+    height: 60px;
+    background: #eee;
+    border-radius: 4px;
+}
+
+/* Checkbox Grid */
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.checkbox-grid label {
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Buttons */
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+button {
+    padding: 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 14px;
+    border: none;
+}
+
+.btn-cancel {
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    color: #555;
+}
+
+.btn-submit {
+    background: #3b9cf7;
+    color: #fff;
+}
+
+.btn-submit:hover {
+    background: #2a8ae2;
+}
+
+/* Responsif untuk HP */
+@media (max-width: 768px) {
+    .main-content {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Daftar Akun - KostInt</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+    <div class="auth-container"> 
+        <div class="auth-header">
+            <h2>Buat Akun KostInt 🏠</h2>
+            <p>Gabung sekarang dan temukan kemudahan kelola kos</p>
+        </div>
+
+        <form id="form-register">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" name="username" placeholder="Contoh: fadhil_oke" required>
+            </div>
+
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="nama@email.com" required>
+            </div>
+
+            <div class="input-group">
+                <label>Nama Lengkap</label>
+                <input type="text" name="nama_lengkap" placeholder="Masukkan nama lengkap" required>
+            </div>
+
+            <div class="input-group">
+                <label>No. HP (WhatsApp)</label>
+                <input type="text" name="no_hp" placeholder="0812xxxxxxx" required>
+            </div>
+
+            <div class="input-group">
+                <label>Daftar Sebagai</label>
+                <select name="role" required>
+                    <option value="" disabled selected>-- Pilih Peran Anda --</option>
+                    <option value="penyewa">Penyewa / Pencari Kos</option>
+                    <option value="pemilik">Pemilik Kos</option>
+                </select>
+            </div>
+            
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Minimal 8 karakter" required>
+            </div>
+
+            <button type="submit" class="btn-submit" id="btn-daftar">Daftar Sekarang</button>
+        </form>
+        
+        <div class="auth-footer">
+            Sudah punya akun? <a href="login.html">Masuk di sini</a>
+        </div>
+    </div>
+
+    <script>
+        // Tangkap elemen form-nya
+        const formRegister = document.getElementById('form-register');
+        const btnDaftar = document.getElementById('btn-daftar');
+
+        // Saat form di-submit...
+        formRegister.addEventListener('submit', function(e) {
+            e.preventDefault(); // Cegah browser nge-refresh halaman
+
+            // Ubah tombol jadi loading biar user tau sistem lagi kerja
+            btnDaftar.innerText = 'Memproses...';
+            btnDaftar.disabled = true;
+
+            // Bungkus semua isian form secara otomatis
+            const formData = new FormData(formRegister);
+
+            // Kirim data ke API backend kita pakai Fetch
+            fetch('php/api_register.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json()) // Terjemahkan surat balasan (JSON)
+            .then(data => {
+                // Cek status balasannya
+                if (data.status === 'sukses') {
+                    alert(data.pesan);
+                    window.location.href = 'login.html'; // Lempar ke halaman login
+                } else {
+                    alert('Gagal: ' + data.pesan);
+                    // Kembalikan tombol seperti semula
+                    btnDaftar.innerText = 'Daftar Sekarang';
+                    btnDaftar.disabled = false;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Terjadi kesalahan saat menghubungi server.');
+                btnDaftar.innerText = 'Daftar Sekarang';
+                btnDaftar.disabled = false;
+            });
+        });
+    </script>
+</body>
+</html>

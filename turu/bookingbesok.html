@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Booking Besok - KostIn</title>
+    
+    <link rel="stylesheet" href="css/bookingbesok.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+   <header class="navbar">
+        <div class="container">
+            <a href="#" class="logo">KostIn</a>
+            <ul class="nav-links">
+                <a href="Beranda.html">Beranda</a>
+                <a href="Mypickup.html">Mypickup</a>
+                <a href="CariKost.html">cari kost</a>
+                <a href="tentangkami.html">Tentang kami</a>
+            </ul>
+            <div class="nav-buttons">
+                <a href="#" class="btn btn-masuk">Masuk</a>
+                <a href="login.html" class="btn btn-daftar">Daftar</a>
+            </div>
+        </div>
+    </header>
+    <main class="container">
+        <div class="booking-container">
+            
+            <h2>Konfirmasi Booking</h2>
+            <p class="sub-title">Lengkapi data diri Anda untuk mengamankan unit.</p>
+
+            <div class="unit-summary">
+                <i class="fas fa-truck-pickup"></i>
+                <div class="unit-info">
+                    <h4>Daihatsu Gran Max 1.5</h4>
+                    <p>Paket Sewa Harian • Include Supir (Opsional)</p>
+                </div>
+            </div>
+
+            <form action="booking_sukses.html">
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" placeholder="Masukkan nama pemesan" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Nomor WhatsApp</label>
+                    <input type="tel" placeholder="Contoh: 0812..." required>
+                </div>
+
+                <div class="form-group">
+                    <label>Lokasi Penjemputan</label>
+                    <input type="text" placeholder="Alamat lengkap penjemputan" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Tujuan Pengantaran</label>
+                    <input type="text" placeholder="Mau antar barang ke mana?" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Tanggal Sewa (Otomatis Besok)</label>
+                    <input type="date" id="tanggalBesok" readonly required>
+                </div>
+
+                <div class="form-group">
+                    <label>Catatan Tambahan (Opsional)</label>
+                    <input type="text" placeholder="Misal: Bawa tali tambang, barang mudah pecah, dll.">
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-check-circle"></i> Kirim Pesanan
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2025 PickUpRent. All rights reserved.
+    </footer>
+
+    <script>
+        // 1. Ambil elemen input tanggal
+        const inputTanggal = document.getElementById('tanggalBesok');
+        
+        // 2. Ambil waktu hari ini
+        const hariIni = new Date();
+        
+        // 3. Tambah 1 hari (Besok)
+        const besok = new Date(hariIni);
+        besok.setDate(besok.getDate() + 1);
+        
+        // 4. Ubah format jadi YYYY-MM-DD (Format standar HTML date)
+        const tahun = besok.getFullYear();
+        const bulan = String(besok.getMonth() + 1).padStart(2, '0'); // Tambah 0 di depan jika angka < 10
+        const tanggal = String(besok.getDate()).padStart(2, '0');
+        
+        // 5. Masukkan ke dalam input
+        inputTanggal.value = `${tahun}-${bulan}-${tanggal}`;
+    </script>
+
+</body>
+</html>

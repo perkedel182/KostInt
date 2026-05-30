@@ -1,0 +1,476 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #d8e0fa;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s;
+    text-align: center;
+}
+
+.btn-daftar {
+    border: 1px solid #007bff;
+    color: #007bff;
+    background-color: #ffffff;
+}
+
+.btn-daftar:hover {
+    background-color: #e6f2ff;
+}
+
+.btn-masuk {
+    border: 1px solid #007bff;
+    color: #007bff;
+    background-color: #ffffff;
+}
+
+.btn-masuk:hover {
+    background-color: #e6f2ff;
+}
+
+.btn-secondary {
+    background-color: #ffffff;
+    color: #007bff;
+}
+
+.btn-secondary:hover {
+    opacity: 0.9;
+}
+
+.profile-circle {
+    width: 40px; 
+    height: 40px;
+    background-color: #007bff; 
+    color: white;
+    border-radius: 50%; 
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    font-weight: bold; 
+    text-decoration: none;
+}
+
+h1 { font-size: 2.5rem; color: #212529; }
+h2 { font-size: 2rem; color: #212529; text-align: center; margin-bottom: 40px; }
+h3 { font-size: 1.25rem; color: black; }
+p  { color: #6c757d; }
+
+.navbar {
+    background: #ffffff;
+    padding: 15px 0;
+    border-bottom: 1px solid #d0d8e0;
+    position: sticky; 
+    top: 0;          
+    left: 0;         
+    width: 100%;
+    z-index: 1000;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 700;
+    color: #007bff;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    font-weight: 500;
+    color: #6c757d;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: #007bff;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.kepala {
+    padding: 60px 0;
+}
+
+.kepala-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero-text h1 {
+    line-height: 1.3;
+    margin-bottom: 15px;
+}
+
+.hero-text p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+
+.search-bar {
+    display: flex;
+    border: 1px solid #007bff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(40, 31, 31, 0.08);
+    background: #ffffff;
+}
+
+.search-bar input {
+    flex-grow: 1;
+    border: none;
+    padding: 15px 20px;
+    font-size: 1rem;
+    outline: none;
+}
+
+/* Tombol Cari Normal */
+.btn-cari {
+    border: none;
+    background: #007bff;
+    color: #ffffff;
+    padding: 0 25px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* Tombol AI Baru dengan Efek Gradasi */
+.btn-ai {
+    border: none;
+    background: linear-gradient(135deg, #8a2be2 0%, #4169e1 100%); /* Gradasi Ungu ke Biru Royal */
+    color: #ffffff;
+    padding: 0 20px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: opacity 0.3s;
+}
+
+.btn-ai:hover {
+    opacity: 0.85;
+}
+
+.img_kost img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 12px; 
+}
+
+.badan {
+    padding: 60px 0;
+    background-color: #f8f9fa;
+}
+
+/* Tambahan untuk tampilan saat kosan belum ada */
+.state-kosong {
+    text-align: center;
+    width: 100%;
+    padding: 50px;
+    color: #666;
+}
+
+.state-kosong img {
+    width: 100px;
+    margin-bottom: 15px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.kost-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(40, 31, 31, 0.08);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.kost-card:hover {
+    transform: translateY(-5px);
+}
+
+.kost-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 20px;
+}
+ 
+.card-body h3 {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.card-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-bottom: 10px;
+}
+
+.card-info i {
+    color: #007bff;
+}
+
+.card-harga {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #007bff;
+    margin-top: 15px;
+}
+
+.how-it-works {
+    padding: 60px 0;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    text-align: center;
+}
+
+.feature-item {
+    text-align: center;
+    flex-basis: 300px; 
+    flex-grow: 1;
+    padding: 20px;
+}
+
+.feature-item h3 {
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.icon {
+    justify-content: center;
+    margin: 0;
+    display: flex;
+    padding-bottom: 10px;
+}
+
+.testimonials {
+    padding: 60px 0;
+    background-color: #f8f9fa;
+}
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.testimonial-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(40, 31, 31, 0.08);
+}
+
+.testimonial-card p {
+    font-style: italic;
+    margin-bottom: 20px;
+    color: hsl(210, 11%, 15%);
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.testimonial-author img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.testimonial-author h4 {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+footer {
+    padding: 50px 0 30px;
+    background-color: #ffffff;
+    border-top: 1px solid #d0d8e0;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 30px;
+}
+
+.footer-col-1 p {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-top: 10px;
+}
+
+footer h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+footer ul li {
+    margin-bottom: 10px;
+}
+
+footer ul a {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+footer ul a:hover {
+    color:  #007bff;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons a {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.social-icons a:hover {
+    color:  #007bff;
+}
+
+@media (max-width: 992px) {
+    .kepala-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .img_kost {
+        order: -1; 
+    }
+    
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .features-grid, .testimonial-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 20px;
+    }
+    
+    .social-icons {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 576px) {
+    h1 {
+        font-size: 2rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    .kepala, .badan, .how-it-works, .testimonials, .lutut {
+        padding: 40px 0;
+    }
+
+    .nav-links {
+        display: none; 
+    }
+    
+    .nav-buttons {
+        gap: 5px;
+    }
+
+    .btn {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .search-bar {
+        flex-direction: column;
+    }
+    
+    .search-bar button {
+        padding: 15px;
+        justify-content: center;
+    }
+    
+    .cta-buttons {
+        flex-direction: column;
+    }
+}

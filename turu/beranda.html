@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KostInt - Beranda</title>
+    <link rel="stylesheet" href="css/Beranda.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+     
+    <header class="navbar">
+        <div class="container">
+            <a href="#" class="logo">KostInt</a>
+            <ul class="nav-links">
+                <a href="beranda.html">Beranda</a>
+                <a href="Mypickup.html">Mypickup</a>
+                <a href="CariKost.html">Cari Kost</a>
+                <a href="tentangkami.html">Tentang Kami</a>
+            </ul>
+            <div class="auth-buttons" id="auth-container">
+                <div class="nav-buttons">
+                   <a href="login.html" class="btn btn-masuk">Masuk</a>
+                   <a href="register.html" class="btn btn-daftar">Daftar</a>
+                </div>
+             </div>
+
+            </div>
+        
+        </div>
+    </header>
+
+    <main>
+        <section class="kepala"> 
+            <div class="container kepala-content">
+                <div class="hero-text">
+                    <h1>Temukan Kost Impianmu dengan Mudah</h1>
+                    <p>Cari kost idamanmu dengan fasilitas terbaik di seluruh Indonesia. Mulai dari yang premium hingga yang pas di kantong.</p>
+                    
+                    <form class="search-bar">
+    <!-- Placeholder diubah untuk mengedukasi user bahwa mereka bisa ngetik panjang -->
+    <input type="text" placeholder="Tanya AI: 'Cariin kosan putra yang ada WiFi dan AC...'">
+    
+    <!-- Tombol AI Baru -->
+    <button type="button" class="btn-ai" onclick="bukaModalAI()">
+        <i class="fas fa-magic"></i> AI Research
+    </button>
+    
+    <!-- Tombol Cari Biasa -->
+    <button type="submit" class="btn-cari">
+        Cari
+    </button>
+</form>
+                </div>
+                <div class="img_kost">
+                    <img src="media/modern.jpg" alt="Interior Kost Modern">
+                </div>
+            </div>
+        </section>
+        
+        <section class="kost-pilihan">
+            <h2>Kost Pilihan Kami</h2>
+            <div class="card-grid" id="kost-container">
+                <p style="text-align: center; width: 100%;">Memuat data kosan...</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col-1">
+                <a href="#" class="logo">KostInt</a>
+                <p>&copy; 2026 KostInt. Hak Cipta Dilindungi.</p>
+            </div>
+
+            <div class="footer-col-2">
+                <h4>Perusahaan</h4>
+                <ul>
+                    <li><a href="tentangkami.html">Tentang Kami</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col-3">
+                <h4>Bantuan</h4>
+                <ul>
+                    <li><a href="kontak.html">Kontak</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col-4">
+                <h4>Contact Us</h4>
+                <p>Jl. Telekomunikasi, Terusan Buah Batu, Sukapura, Kecamatan Dayeuhkolot, Kabupaten Bandung, Jawa Barat 40257.</p>
+                <p>Email: info@KostInt.com</p>
+                <p>Phone: +62 812 3456 7890</p>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/kostint_offcl/?next=%2F"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/?locale=id_ID"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    function muatDataRealTime() {
+        fetch('php/api_beranda.php')
+            .then(response => response.json())
+            .then(data => {
+                
+                
+                const authContainer = document.getElementById('auth-container');
+                if (data.is_logged_in) {
+                    authContainer.innerHTML = `
+                        <a href="profil.html" class="profile-circle" style="width:40px; height:40px; background:#007bff; color:white; border-radius:50%; display:inline-flex; justify-content:center; align-items:center; text-decoration:none; font-weight:bold;">${data.huruf_awal}</a>
+                        <a href="php/logout.php" style="color: red; text-decoration: none; margin-left: 15px; font-weight: bold;">Keluar</a>
+                    `;
+                } else {
+                    authContainer.innerHTML = `
+                        <a href="login.html" class="btn btn-masuk">Masuk</a>
+                        <a href="register.html" class="btn btn-daftar">Daftar</a>
+                    `;
+                }
+
+                
+                const kostContainer = document.getElementById('kost-container');
+                if (data.daftar_kos.length === 0) {
+                    kostContainer.innerHTML = `
+                        <div class="state-kosong" style="grid-column: 1 / -1;">
+                            <p>Belum ada kosan.</p>
+                        </div>
+                    `;
+                } else {
+                    kostContainer.innerHTML = ''; 
+                    data.daftar_kos.forEach(kos => {
+                        let hargaRupiah = parseInt(kos.harga_bulan).toLocaleString('id-ID');
+                        const cardElement = `
+                            <div class="kost-card"> 
+                                <img src="php/uploads/${kos.foto_utama}" alt="Foto Kos">
+                                <div class="card-body"> 
+                                    <h3>${kos.nama_kos}</h3>
+                                    <div class="card-info">
+                                        <p>${kos.kota}</p>
+                                    </div>
+                                    <p class="card-harga">Rp ${hargaRupiah}</p>
+                                </div>
+                            </div>
+                        `;
+                        kostContainer.innerHTML += cardElement;
+                    });
+                }
+            })
+            .catch(error => {
+                console.error('Terjadi kesalahan:', error);
+                document.getElementById('auth-container').innerHTML = `
+                    <a href="login.html" class="btn btn-masuk">Masuk</a>
+                    <a href="register.html" class="btn btn-daftar">Daftar</a>
+                `;
+            });
+    }
+
+    muatDataRealTime();
+    setInterval(muatDataRealTime, 3000);
+</script>
+</body>
+</html>

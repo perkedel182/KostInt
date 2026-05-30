@@ -1,0 +1,201 @@
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Segoe UI', sans-serif; 
+}
+
+body { 
+    background-color: #f4f6f9; 
+    color: #333; 
+}
+
+a { 
+    text-decoration: none; 
+    color: inherit; 
+}
+
+header { 
+    background: white; 
+    padding: 15px 0; 
+    border-bottom: 1px solid #eee; 
+}
+
+.container { 
+    width: 90%; 
+    max-width: 900px; 
+    margin: 0 auto; 
+}
+
+.header-content { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+.logo { 
+    font-size: 24px; 
+    font-weight: bold; 
+    color: #007bff; 
+}
+
+.navbar {
+    background: #ffffff;
+    padding: 15px 0;
+    border-bottom: 1px solid #d0d8e0;
+    position: sticky; 
+    top: 0;          
+    left: 0;         
+    width: 100%;
+    z-index: 1000;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 700;
+    color: #007bff;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    font-weight: 500;
+    color: #6c757d;
+}
+.nav-links a:hover, .nav-links a.active {
+    color: #007bff;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.profile img { 
+    width: 40px; 
+    height: 40px; 
+    border-radius: 50%; 
+    object-fit: cover; 
+}
+
+.booking-container {
+    background: white;
+    padding: 40px;
+    margin: 40px auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+h2 { 
+    margin-bottom: 10px; 
+    color: #333; 
+}
+
+.sub-title { 
+    color: #666; 
+    margin-bottom: 30px; 
+    font-size: 14px; 
+}
+
+.unit-summary {
+    background: #e3f2fd;
+    border-left: 5px solid #007bff;
+    padding: 15px;
+    margin-bottom: 30px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.unit-summary i { 
+    font-size: 24px; 
+    color: #007bff; 
+}
+
+.unit-info h4 { 
+    margin: 0; 
+    color: #007bff; 
+}
+
+.unit-info p { 
+    margin: 0; 
+    font-size: 13px; 
+    color: #555; 
+}
+
+.form-group { 
+    margin-bottom: 20px; 
+}
+
+.form-group label { 
+    display: block; 
+    margin-bottom: 8px; 
+    font-weight: 600; 
+    font-size: 14px; 
+    color: #444; 
+}
+
+.form-group input, .form-group textarea {
+    width: 100%; 
+    padding: 12px;
+    border: 1px solid #ddd; 
+    border-radius: 8px;
+    font-size: 14px; 
+    outline: none; 
+    transition: 0.3s;
+}
+
+.form-group input:focus { 
+    border-color: #007bff; 
+    box-shadow: 0 0 0 3px rgba(0,123,255,0.1); 
+}
+
+input[readonly] { 
+    background-color: #f8f9fa; 
+    color: #666; 
+    cursor: not-allowed; 
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-daftar {
+    border: 1px solid #007bff;
+    color: #007bff;
+    background-color: #ffffff;
+}
+.btn-daftar:hover {
+    background-color: #e6f2ff;
+}
+
+.btn-masuk {
+    border: 1px solid #007bff;
+    color: #007bff;
+    background-color: #ffffff;
+}
+.btn-masuk:hover {
+    background-color: #e6f2ff;
+}
+
+footer { 
+    text-align: center; 
+    padding: 20px; 
+    margin-top: auto; 
+    color: #888; 
+    font-size: 14px; 
+}

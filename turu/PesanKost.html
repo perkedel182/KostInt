@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatApp - Pesan</title>
+    
+    <link rel="stylesheet" href="css/PesanKost.css">
+    
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <aside class="sidebar">
+            <div class="logo-area">
+                <i class='bx bxs-message-rounded-dots logo-icon'></i>
+                <span class="logo-text">ChatApp</span>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-link">
+                    <i class='bx bx-home-alt nav-icon'></i>
+                    <span>Beranda</span>
+                </a>
+                <a href="#" class="nav-link active">
+                    <i class='bx bx-message-square-detail nav-icon'></i>
+                    <span>Pesan</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class='bx bx-bell nav-icon'></i>
+                    <span>Notifikasi</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class='bx bx-user nav-icon'></i>
+                    <span>Profil</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="top-header">
+                <h1 class="page-title">Pesan</h1>
+                
+                <div class="search-wrapper">
+                    <i class='bx bx-search search-icon'></i>
+                    <input type="text" class="search-input" placeholder="Cari obrolan...">
+                </div>
+
+                <button class="btn-new-chat">
+                    <i class='bx bx-plus'></i>
+                    <span>Mulai Percakapan</span>
+                </button>
+            </header>
+
+            <div class="chat-layout">
+                
+                <div class="chat-list-container">
+                    
+                    <div class="chat-item unread">
+                        <img src="https://i.pravatar.cc/150?img=5" alt="User" class="avatar">
+                        <div class="chat-info">
+                            <div class="chat-header">
+                                <span class="user-name">Owner Kost</span>
+                                <span class="time-text">14:30</span>
+                            </div>
+                            <div class="chat-preview">
+                                <span class="message-text">Halo, kamar yang Anda tanyakan tersedia...</span>
+                                <span class="badge">2</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-item">
+                        <img src="https://i.pravatar.cc/150?img=11" alt="User" class="avatar">
+                        <div class="chat-info">
+                            <div class="chat-header">
+                                <span class="user-name verified">Admin Angkut <i class='bx bxs-check-circle verified-icon'></i></span>
+                                <span class="time-text">15:15</span>
+                            </div>
+                            <div class="chat-preview">
+                                <span class="message-text">Pesanan Anda sudah dalam perjalanan...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-item unread">
+                        <img src="https://i.pravatar.cc/150?img=32" alt="User" class="avatar">
+                        <div class="chat-info">
+                            <div class="chat-header">
+                                <span class="user-name">Syahla' Fitriya Haura</span>
+                                <span class="time-text">Kemarin</span>
+                            </div>
+                            <div class="chat-preview">
+                                <span class="message-text">Bisakah kita jadwalkan ulang pertemuan...</span>
+                                <span class="badge">1</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-item">
+                        <img src="https://i.pravatar.cc/150?im" alt="User" class="avatar">
+                        <div class="chat-info">
+                            <div class="chat-header">
+                                <span class="user-name">Rajiel Jibran Ziya Zidna Fann</span>
+                                <span class="time-text">1 Minggu Lalu</span>
+                            </div>
+                            <div class="chat-preview">
+                                <span class="message-text">Saya sudah mengirimkan dokumen yang Anda...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-item unread">
+                        <img src="https://i.pravatar.cc/150?img=60" alt="User" class="avatar">
+                        <div class="chat-info">
+                            <div class="chat-header">
+                                <span class="user-name">Grup Projek A</span>
+                                <span class="time-text">Senin</span>
+                            </div>
+                            <div class="chat-preview">
+                                <span class="message-text">Jangan lupa review update terbaru di drive...</span>
+                                <span class="badge">5</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="chat-empty-state">
+                    <div class="empty-content">
+                        <p class="empty-text">Pilih obrolan untuk memulai percakapan</p>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>

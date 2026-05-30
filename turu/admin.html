@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kostin - Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+    <div class="main-layout">
+        
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <div class="logo">
+                    <i class="fas fa-home"></i>
+                    KostIn Admin
+                </div>
+                
+                <nav class="nav-menu">
+                    <a href="#" class="sidebar-item active">
+                        <i class="fas fa-chart-line"></i>
+                        Dashboard
+                    </a>
+                    <a href="#" class="sidebar-item">
+                        <i class="fas fa-users"></i>
+                        Pengguna
+                    </a>
+                    <a href="#" class="sidebar-item">
+                        <i class="fas fa-list-alt"></i>
+                        Listing Kost
+                    </a>
+                    <a href="#" class="sidebar-item">
+                        <i class="fas fa-truck-moving"></i>
+                        Truk Pikap
+                    </a>
+                    <a href="#" class="sidebar-item">
+                        <i class="fas fa-exchange-alt"></i>
+                        Transaksi
+                    </a>
+                    <a href="#" class="sidebar-item">
+                        <i class="fas fa-star"></i>
+                        Ulasan
+                    </a>
+                </nav>
+            </div>
+            
+            <div class="sidebar-bottom">
+                 <a href="#" class="sidebar-item">
+                    <i class="fas fa-cog"></i>
+                    Pengaturan
+                </a>
+                 <a href="#" class="sidebar-item">
+                    <i class="fas fa-question-circle"></i>
+                    Bantuan
+                </a>
+            </div>
+        </aside>
+
+        <div class="main-content-wrapper">
+            
+            <header class="top-navbar">
+                <div class="navbar-left">
+                    <h1 class="navbar-title">KostIn Admin</h1>
+                </div>
+                <div class="navbar-right">
+                    <div class="search-box">
+                        <input type="text" placeholder="Cari..." class="search-input">
+                        <i class="fas fa-search search-icon"></i>
+                    </div>
+                    <i class="fas fa-bell navbar-icon"></i>
+                    <img src="https://placehold.co/32x32/007bff/white?text=A" alt="User Avatar" class="user-avatar">
+                </div>
+            </header>
+
+            <main class="dashboard-content">
+                <h2 class="content-title">Dashboard Admin</h2>
+                <p class="content-subtitle">Ikhtisar singkat dari platform Kostin Anda.</p>
+
+                <div class="stats-grid">
+                    
+                    <div class="stat-card stat-blue">
+                        <div class="stat-header">
+                            <span class="stat-label">Total Pengguna</span>
+                            <i class="fas fa-users stat-icon"></i>
+                        </div>
+                        <p class="stat-value">2,450</p>
+                        <p class="stat-caption">Dari bulan lalu</p>
+                    </div>
+
+                    <div class="stat-card stat-cyan">
+                        <div class="stat-header">
+                            <span class="stat-label">Listing Kost Aktif</span>
+                            <i class="fas fa-home stat-icon"></i>
+                        </div>
+                        <p class="stat-value">320</p>
+                        <p class="stat-caption">Dari semua lokasi</p>
+                    </div>
+                    
+                    <div class="stat-card stat-yellow">
+                        <div class="stat-header">
+                            <span class="stat-label">Truk Pikap Tersedia</span>
+                            <i class="fas fa-truck-moving stat-icon"></i>
+                        </div>
+                        <p class="stat-value">15</p>
+                        <p class="stat-caption">Siap untuk pemesanan</p>
+                    </div>
+
+                    <div class="stat-card stat-green">
+                        <div class="stat-header">
+                            <span class="stat-label">Transaksi Selesai</span>
+                            <i class="fas fa-check-circle stat-icon"></i>
+                        </div>
+                        <p class="stat-value">1,280</p>
+                        <p class="stat-caption">Dalam 30 hari terakhir</p>
+                    </div>
+                </div>
+
+                <div class="detail-grid">
+                    
+                    <div class="detail-panel chart-panel">
+                        <h4 class="panel-title">Tren Transaksi Kost</h4>
+                        <p class="panel-subtitle">Transaksi bulanan dan pendapatan.</p>
+
+                        <div class="chart-container">
+                            <div class="y-axis">
+                                <span>300</span>
+                                <span>225</span>
+                                <span>150</span>
+                                <span>75</span>
+                                <span>0</span>
+                            </div>
+                            <div class="bar-area">
+                                <div style="height: 60%;" class="chart-bar bar-primary"></div>
+                                <div style="height: 40%;" class="chart-bar bar-secondary"></div>
+                                <div style="height: 70%;" class="chart-bar bar-primary"></div>
+                                <div style="height: 50%;" class="chart-bar bar-secondary"></div>
+                                <div style="height: 80%;" class="chart-bar bar-primary"></div>
+                                <div style="height: 65%;" class="chart-bar bar-secondary"></div>
+                                <div style="height: 90%;" class="chart-bar bar-primary"></div>
+                                <div style="height: 75%;" class="chart-bar bar-secondary"></div>
+                                <div style="height: 100%;" class="chart-bar bar-primary"></div>
+                                <div style="height: 85%;" class="chart-bar bar-secondary"></div>
+                                <div style="height: 70%;" class="chart-bar bar-primary"></div>
+                                <div style="height: 55%;" class="chart-bar bar-secondary"></div>
+                            </div>
+                            <div class="x-axis">
+                                <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>Mei</span><span>Jun</span>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-legend">
+                            <span class="legend-item">
+                                <span class="legend-dot dot-primary"></span> Jumlah Transaksi
+                            </span>
+                            <span class="legend-item">
+                                <span class="legend-dot dot-secondary"></span> Pendapatan (Juta Rp)
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="detail-panel activity-panel">
+                        <h4 class="panel-title">Aktivitas Terbaru</h4>
+                        <p class="panel-subtitle">Peristiwa terkini di platform.</p>
+
+                        <div class="activity-list">
+                            <div class="activity-item activity-primary">
+                                <i class="fas fa-user-plus activity-icon"></i>
+                                <div class="activity-text">
+                                    <span class="activity-title">Pengguna Baru Terdaftar</span>
+                                    <p class="activity-desc">Budi Santoso telah mendaftar sebagai penyewa.</p>
+                                </div>
+                                <span class="activity-time">2 mnt lalu</span>
+                            </div>
+
+                            <div class="activity-item activity-cyan">
+                                <i class="fas fa-clipboard-list activity-icon"></i>
+                                <div class="activity-text">
+                                    <span class="activity-title">Listing Kost Baru</span>
+                                    <p class="activity-desc">Kost Amanah di Bandung telah ditambahkan.</p>
+                                </div>
+                                <span class="activity-time">1 jam lalu</span>
+                            </div>
+
+                            <div class="activity-item activity-yellow">
+                                <i class="fas fa-hourglass-half activity-icon"></i>
+                                <div class="activity-text">
+                                    <span class="activity-title">Transaksi Pending</span>
+                                    <p class="activity-desc">Pembayaran sewa Kost Bahagia menunggu konfirmasi.</p>
+                                </div>
+                                <span class="activity-time">3 jam lalu</span>
+                            </div>
+
+                            <div class="activity-item activity-pink">
+                                <i class="fas fa-star activity-icon"></i>
+                                <div class="activity-text">
+                                    <span class="activity-title">Ulasan Baru</span>
+                                    <p class="activity-desc">Ulasan dari Joko Susilo untuk Kost Damai.</p>
+                                </div>
+                                <span class="activity-time">5 jam lalu</span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <footer>
+        <div class="container footer-grid">
+            <div class="footer-col-1">
+                <a href="#" class="logo">KostInt</a>
+                <p>&copy; 2025 Kosts. Hak Cipta Dilindungi.</p>
+            </div>
+
+            <div class="footer-col-2">
+                <h4>Perusahaan</h4>
+                <ul>
+                    <li><a href="tentangkami.html">Tentang kami</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col-3">
+                <h4>Bantuan</h4>
+                <ul>
+                    <li><a href="kontak.html">Kontak</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col-4">
+                <h4>Contact Us</h4>
+                <p>Jl. Telekomunikasi, Terusan Buah Batu, Sukapura, Kecamatan Dayeuhkolot, Kabupaten Bandung, Jawa Barat 40257.</p>
+                <p>Email: info@KostIn.com</p>
+                <p>Phone: +62 812 3456 7890</p>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/kostint_offcl/?next=%2F"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/?locale=id_ID"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+
+        </div>
+    </footer>
+        </div>
+    </div>
+</body>
+</html>

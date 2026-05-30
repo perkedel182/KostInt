@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KostIn-Cari Kost</title>
+    <link rel="stylesheet" href="css/CariKost.css"> </head>
+<body>
+
+    <!--NAVBAR-->
+    <header class="navbar">
+        <div class="logo">KostIn</div>
+        <nav class="nav-links">
+            <a href="Beranda.html">Beranda</a>
+            <a href="Mypickup.html">Mypickup</a>
+            <a href="CariKost.html">Cari Kos</a>
+            <a href="tentangkami.html">Tentang Kami</a>
+        </nav>
+        <div class="auth-buttons">
+            <button class="login-btn">Login</button>
+            <button class="signup-btn">Sign Up</button>
+        </div>
+    </header>
+    <!--NAVBAR END-->
+    
+    <!--MAIN CONTEN-->
+    <main class="main-container">
+        <aside class="filter-sidebar">
+            <div class="filter-header">
+                <h3>Filter Kos</h3>
+                <button class="reset-btn">Reset</button>
+            </div>
+
+            <div class="filter-group">
+                <h4>Lokasi</h4>
+                <select class="select-input">
+                    <option>Cari lokasi...</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <h4>Rentang Harga</h4>
+                <div class="price-range">
+                    <span>Rp 500.000</span>
+                    <span>Rp 5.000.000</span>
+                </div>
+                <div class="price-slider-placeholder"></div>
+            </div>
+
+            <div class="filter-group">
+                <h4>Tipe Kos</h4>
+                <div class="checkbox-group">
+                    <label><input type="checkbox"> Pria</label>
+                    <label><input type="checkbox"> Wanita</label>
+                    <label><input type="checkbox"> Campur</label>
+                    <label><input type="checkbox"> Pasutri</label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <h4>Fasilitas</h4>
+                <div class="checkbox-grid">
+                    <label><input type="checkbox"> AC</label>
+                    <label><input type="checkbox"> Kamar Mandi Dalam</label>
+                    <label><input type="checkbox"> Parkir Mobil</label>
+                    <label><input type="checkbox"> Wifi</label>
+                    <label><input type="checkbox"> Kamar Lengkap</label>
+                    <label><input type="checkbox"> Dapur Bersama</label>
+                </div>
+            </div>
+        </aside>
+
+        <section class="kos-list-container">
+            <h1>Temukan Kos Impian</h1>
+
+            <div class="kos-grid">
+                <div class="kos-card">
+                    <a href="DetailKost.html">
+                        <img src="media/kost1.jpg" alt="Kos Bunga Melati">
+                    <div class="card-body">
+                        <h3>Kos Bunga Melati</h3>
+                        <p class="location">Jakarta Selatan</p>
+                        <div class="price-info">
+                            <span class="price-amount">Rp 1.500.000</span>
+                            <span class="price-unit">/bulan</span>
+                        </div>
+                        <div class="rating">
+                            <span>⭐ 4.5</span>
+                            <span class="comp-status">Comp.</span>
+                        </div>
+                        <button class="detail-btn">Lihat Detail</button>
+                    </div>
+                    </a>
+                </div>
+
+                <div class="kos-card">
+                    <a href="DetailKost.html">
+                        <img src="media/kost2.webp" alt="Kos Bunga Melati">
+                    <div class="card-body">
+                        <h3>Kos Bunga Melati</h3>
+                        <p class="location">Jakarta Selatan</p>
+                        <div class="price-info">
+                            <span class="price-amount">Rp 1.500.000</span>
+                            <span class="price-unit">/bulan</span>
+                        </div>
+                        <div class="rating">
+                            <span>⭐ 4.5</span>
+                            <span class="comp-status">Comp.</span>
+                        </div>
+                        <button class="detail-btn">Lihat Detail</button>
+                    </div>
+                    </a>
+                </div>
+
+                <div class="kos-card">
+                    <a href="DetailKost.html">
+                        <img src="media/kost3.png" alt="Kos Bunga Melati">
+                    <div class="card-body">
+                        <h3>Kos Bunga Melati</h3>
+                        <p class="location">Jakarta Selatan</p>
+                        <div class="price-info">
+                            <span class="price-amount">Rp 1.500.000</span>
+                            <span class="price-unit">/bulan</span>
+                        </div>
+                        <div class="rating">
+                            <span>⭐ 4.5</span>
+                            <span class="comp-status">Comp.</span>
+                        </div>
+                        <button class="detail-btn">Lihat Detail</button>
+                    </div>
+                    </a>
+                     
+                </div>
+
+                <div class="kos-card">
+                    <a href="DetailKost.html">
+                        <img src="media/kost4.jpg" alt="Kos Bunga Melati">
+                    <div class="card-body">
+                        <h3>Kos Umi Asep</h3>
+                        <p class="location">Jambi</p>
+                        <div class="price-info">
+                            <span class="price-amount">Rp 1.500.000</span>
+                            <span class="price-unit">/bulan</span>
+                        </div>
+                        <div class="rating">
+                            <span>⭐ 4.5</span>
+                            <span class="comp-status">Comp.</span>
+                        </div>
+                        <button class="detail-btn">Lihat Detail</button>
+                    </div>
+                    </a>
+                     
+                </div>
+
+                </div>
+        </section>
+    </main>
+    <!--MAIN CONTEN END-->
+
+    <!--FOOTER-->
+    <footer class="site-footer">
+        <div class="footer-logo">
+            <span class="logo">KostIn</span>
+            <p>Find your perfect kos-kosan and move with ease.</p>
+        </div>
+        <div class="quick-links">
+            <h4>Quick Links</h4>
+            <ul>
+                <a href="Beranda.html"><li>Beranda</li></a>
+                <li>Cari Kos</li>
+                <li>Layanan Pickup</li>
+                <li>Tentang Kami</li>
+                <li>Kontak</li>
+            </ul>
+        </div>
+        <div class="contact-us">
+            <h4>Contact Us</h4>
+            <p>Jl. Contoh No. 123, Jakarta, Indonesia</p>
+            <p>email@kos-in.com</p>
+            <p>Phone: +62 812 3456 7890</p>
+            <div class="social-links">
+                <span>f</span>
+                <span>t</span>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 kos-in. All rights reserved.
+        </div>
+    </footer>
+    <!--FOOTER END-->
+
+</body>
+</html> 

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kostin - Owner Dashboard</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .modal { transition: opacity 0.25s ease; }
+        body.modal-active { overflow-x: hidden; overflow-y: hidden; }
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #666666; 
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-menu a:hover {
+            color: #007bff;
+        }
+
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+    <nav class="bg-white border-b border-gray-200 px-6 py-3 flex justify-between items-center sticky top-0 z-10 shadow-sm w-180px">
+        <div class="flex items-center space-x-4">
+            <div class="flex items-center text-blue-600 font-bold text-xl">
+                <i data-lucide="home" class="w-6 h-6 mr-2"></i> KostInt
+            </div>
+            <div class="h-6 w-px bg-gray-300"></div>
+            <span class="text-blue-600 font-medium">Owner Dashboard</span>
+        </div>
+
+        <div class="nav-menu ">
+            <a href="#">Beranda</a>
+            <a href="#">Mypickup</a>
+        </div>
+
+
+        
+        <div class="flex items-center space-x-3 cursor-pointer">
+            <a href="chat.html" class="relative text-gray-500 hover:text-blue-600 mr-4 transition-colors" title="Buka Pesan Penyewa">
+                <i data-lucide="message-square" class="w-6 h-6"></i>
+                <span class="absolute -top-1 -right-2 bg-red-500 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center shadow">!</span>
+            </a>
+        </div>
+    </nav>
+
+ 
+    <main class="max-w-5xl mx-auto mt-8 px-4 pb-20">
+        
+        <h1 class="text-2xl font-bold mb-6">Dashboard Pemilik Kost</h1>
+
+      
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-8 flex flex-col md:flex-row items-start relative mb-8">
+            <button onclick="openProfileModal()" class="absolute top-6 right-8 text-blue-500 hover:text-blue-700 font-medium flex items-center text-sm">
+                <i data-lucide="edit-2" class="w-4 h-4 mr-1"></i> Edit Profil
+            </button>
+
+            <div class="w-24 h-24 bg-gray-200 rounded-full flex items-center justify-center text-gray-400 mb-4 md:mb-0 md:mr-8 flex-shrink-0">
+                <i data-lucide="user" class="w-12 h-12"></i>
+            </div>
+
+            <div class="flex-1">
+                <h2 id="prof-name" class="text-xl font-bold text-blue-600 mb-1">Loading...</h2>
+                <p id="prof-role" class="text-gray-500 italic mb-4">Loading...</p>
+                
+                <div class="space-y-2 text-sm text-gray-700">
+                    <div class="flex items-center"><i data-lucide="mail" class="w-4 h-4 mr-3 text-blue-500"></i> <span id="prof-email">-</span></div>
+                    <div class="flex items-center"><i data-lucide="phone" class="w-4 h-4 mr-3 text-blue-500"></i> <span id="prof-phone">-</span></div>
+                    <div class="flex items-center"><i data-lucide="map-pin" class="w-4 h-4 mr-3 text-blue-500"></i> <span id="prof-location">-</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-center mb-10">
+            <button onclick="openKostModal('add')" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-medium shadow-md flex items-center transition-colors">
+                <i data-lucide="plus" class="w-5 h-5 mr-2"></i> Tambah Kost Baru
+            </button>
+        </div>
+
+        
+        <h2 class="text-xl font-bold mb-4">Properti Kost Anda</h2>
+        <div id="kost-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="col-span-full text-center text-gray-500 py-10">Loading data properti...</div>
+        </div>
+
+    </main>
+
+    
+    <div id="modal-profile" class="modal opacity-0 pointer-events-none fixed w-full h-full top-0 left-0 flex items-center justify-center z-50">
+        <div class="absolute w-full h-full bg-gray-900 opacity-50" onclick="closeModals()"></div>
+        <div class="bg-white w-11/12 md:max-w-md mx-auto rounded-lg shadow-lg z-50 overflow-y-auto">
+            <div class="py-4 text-left px-6">
+                <div class="flex justify-between items-center pb-3">
+                    <p class="text-2xl font-bold">Edit Profil</p>
+                    <div class="cursor-pointer z-50" onclick="closeModals()"><i data-lucide="x"></i></div>
+                </div>
+                <form id="form-profile" onsubmit="submitProfile(event)">
+                    <div class="mb-4">
+                        <label class="block text-sm font-bold mb-2 text-gray-700">Nama Lengkap</label>
+                        <input type="text" id="input-name" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-bold mb-2 text-gray-700">Email</label>
+                        <input type="email" id="input-email" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-bold mb-2 text-gray-700">No. Telepon</label>
+                        <input type="text" id="input-phone" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-bold mb-2 text-gray-700">Lokasi</label>
+                        <input type="text" id="input-location" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="flex justify-end pt-2">
+                        <button type="button" onclick="closeModals()" class="px-4 bg-transparent p-3 rounded-lg text-gray-500 hover:bg-gray-100 mr-2">Batal</button>
+                        <button type="submit" class="px-4 bg-blue-500 p-3 rounded-lg text-white hover:bg-blue-400">Simpan Perubahan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-kost" class="modal opacity-0 pointer-events-none fixed w-full h-full top-0 left-0 flex items-center justify-center z-50">
+        <div class="absolute w-full h-full bg-gray-900 opacity-50" onclick="closeModals()"></div>
+        <div class="bg-white w-11/12 md:max-w-md mx-auto rounded-lg shadow-lg z-50 overflow-y-auto">
+            <div class="py-4 text-left px-6">
+                <div class="flex justify-between items-center pb-3">
+                    <p class="text-2xl font-bold" id="modal-kost-title">Tambah Kost Baru</p>
+                    <div class="cursor-pointer z-50" onclick="closeModals()"><i data-lucide="x"></i></div>
+                </div>
+                <form id="form-kost" onsubmit="submitKost(event)">
+                    <input type="hidden" id="input-kost-id" value="">
+                    <input type="hidden" id="input-kost-mode" value="add">
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-bold mb-2 text-gray-700">Nama Properti Kost</label>
+                        <input type="text" id="input-kost-name" required placeholder="Contoh: Kost Mawar" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-bold mb-2 text-gray-700">Harga per Bulan (Rp)</label>
+                        <input type="number" id="input-kost-price" required placeholder="1500000" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-bold mb-2 text-gray-700">Status</label>
+                        <select id="input-kost-status" onchange="toggleTenantInput()" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="Tersedia">Tersedia (Kosong)</option>
+                            <option value="Disewa">Sedang Disewa</option>
+                        </select>
+                    </div>
+                    <div class="mb-4 hidden" id="tenant-input-container">
+                        <label class="block text-sm font-bold mb-2 text-gray-700">Nama Penyewa Saat Ini</label>
+                        <input type="text" id="input-kost-tenant" placeholder="Nama penghuni kamar" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+
+                    <div class="flex justify-end pt-2">
+                        <button type="button" onclick="closeModals()" class="px-4 bg-transparent p-3 rounded-lg text-gray-500 hover:bg-gray-100 mr-2">Batal</button>
+                        <button type="submit" class="px-4 bg-blue-500 p-3 rounded-lg text-white hover:bg-blue-400">Simpan Kost</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        
+        
+        async function fetchProfile() {
+            try {
+                
+                const response = await fetch('php/api.php?api=profile'); 
+                const result = await response.json();
+if(result.status === 'success') {
+                    const data = result.data;
+                    document.getElementById('nav-user-name').innerText = data.name;
+                    document.getElementById('prof-name').innerText = data.name;
+                    document.getElementById('prof-role').innerText = data.role;
+                    document.getElementById('prof-email').innerText = data.email;
+                    document.getElementById('prof-phone').innerText = data.phone;
+                    document.getElementById('prof-location').innerText = data.location;
+
+                    document.getElementById('input-name').value = data.name;
+                    document.getElementById('input-email').value = data.email;
+                    document.getElementById('input-phone').value = data.phone;
+                    document.getElementById('input-location').value = data.location;
+                }
+            } catch (error) { console.error(error); }
+        }
+
+        async function fetchKosts() {
+            try {
+                const response = await fetch('php/api.php?api=kost');
+                const result = await response.json();
+                if(result.status === 'success') { renderKostGrid(result.data); }
+            } catch (error) { console.error(error); }
+        }
+        function renderKostGrid(kosts) {
+            const grid = document.getElementById('kost-grid');
+            grid.innerHTML = ''; 
+
+            if(!kosts || kosts.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center p-8 bg-white rounded-lg border">Belum ada properti kost. Klik Tambah Kost Baru.</div>`;
+                return;
+            }
+
+            kosts.forEach(kost => {
+
+    const priceFormatted =
+        new Intl.NumberFormat('id-ID', {
+            style: 'currency',
+            currency: 'IDR'
+        }).format(kost.harga_bulan);
+
+    grid.innerHTML += `
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden flex flex-col transition-transform hover:-translate-y-1">
+
+            <img src="uploads/${kost.foto_utama}"
+                 alt="${kost.nama_kos}"
+                 class="w-full h-48 object-cover">
+
+            <div class="p-5 flex-1 flex flex-col">
+
+                <h3 class="font-bold text-lg text-gray-800">
+                    ${kost.nama_kos}
+                </h3>
+
+                <p class="text-sm text-gray-500 mb-2">
+                    ${kost.kota}
+                </p>
+
+                <p class="text-blue-600 font-bold mb-2">
+                    ${priceFormatted}
+                </p>
+
+                <p class="text-sm text-gray-600">
+                    Tipe: ${kost.tipe_kos}
+                </p>
+
+                <p class="text-sm text-gray-600">
+                    Sisa kamar: ${kost.sisa_kamar}
+                </p>
+
+                <div class="flex-1"></div>
+
+                <div class="mt-4 pt-4 border-t flex justify-between space-x-2">
+
+                    <button
+                        onclick='openKostModal("edit", ${JSON.stringify(kost)})'
+                        class="flex-1 bg-gray-50 hover:bg-gray-100 text-gray-700 text-sm py-2 rounded border font-medium">
+                        Edit
+                    </button>
+
+                    <button
+                        onclick="deleteKost(${kost.id_kost})"
+                        class="bg-red-50 hover:bg-red-100 text-red-600 p-2 rounded border border-red-100">
+                        Hapus
+                    </button>
+
+                </div>
+            </div>
+        </div>
+    `;
+});
+lucide.createIcons();
+}         
+
+        async function submitProfile(e) {
+            e.preventDefault();
+           const payload = {
+            nama_kos: document.getElementById('input-kost-name').value,
+            harga_bulan: document.getElementById('input-kost-price').value,
+            tipe_kos: document.getElementById('input-kost-status').value,
+            kota: "Bandung",
+            alamat_lengkap: "-",
+            sisa_kamar: 1,
+            fasilitas: "-",
+             deskripsi: "-"
+         };
+
+            try {
+                const response = await fetch('php/api.php?api=profile', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const result = await response.json();
+                
+                if(result.status === 'success') {
+                    alert(result.message); 
+                    closeModals();
+                    fetchProfile();
+                } else {
+                   
+                    alert('Error Database: ' + result.message);
+                }
+            } catch(err) { 
+                console.error(err);
+                alert("Koneksi gagal! Silakan cek koneksi MySQL atau XAMPP kamu."); 
+            }
+        }
+
+        
+        async function submitKost(e) {
+            e.preventDefault();
+            const mode = document.getElementById('input-kost-mode').value;
+            const id = document.getElementById('input-kost-id').value;
+            const status = document.getElementById('input-kost-status').value;
+            
+            const payload = {
+                name: document.getElementById('input-kost-name').value,
+                price: document.getElementById('input-kost-price').value,
+                status: status,
+                tenant: status === 'Disewa' ? document.getElementById('input-kost-tenant').value : ''
+            };
+
+            const url = mode === 'add' ? 'php/api.php?api=kost' : `php/api.php?api=kost&id=${id}`;
+            const method = mode === 'add' ? 'POST' : 'PUT';
+
+            try {
+                const response = await fetch(url, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const result = await response.json();
+                if(result.status === 'success') {
+                    alert(result.message);
+                    closeModals();
+                    fetchKosts();
+                } else {
+                    alert('Error Database: ' + result.message);
+                }
+            } catch(err) { 
+                console.error(err);
+                alert("Koneksi gagal! Silakan cek koneksi MySQL atau XAMPP kamu."); 
+            }
+        }
+
+        
+        async function deleteKost(id) {
+            if(!confirm('Yakin ingin menghapus data kost ini?')) return;
+            try {
+                const response = await fetch(`php/api.php?api=kost&id=${id}`, { method: 'DELETE' });
+                const result = await response.json();
+                if(result.status === 'success') {
+                    fetchKosts();
+                } else {
+                    alert('Error Database: ' + result.message);
+                }
+            } catch(err) { 
+                console.error(err);
+                alert("Koneksi gagal! Silakan cek koneksi MySQL atau XAMPP kamu."); 
+            }
+        }
+
+        
+        function toggleModal(modalID) {
+            document.getElementById(modalID).classList.toggle('opacity-0');
+            document.getElementById(modalID).classList.toggle('pointer-events-none');
+            document.body.classList.toggle('modal-active');
+        }
+
+        function closeModals() {
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.classList.add('opacity-0');
+                modal.classList.add('pointer-events-none');
+            });
+            document.body.classList.remove('modal-active');
+        }
+
+        function openProfileModal() { toggleModal('modal-profile'); }
+
+        function openKostModal(mode, data = null) {
+            document.getElementById('input-kost-mode').value = mode;
+            if (mode === 'add') {
+                document.getElementById('modal-kost-title').innerText = 'Tambah Kost Baru';
+                document.getElementById('form-kost').reset();
+                document.getElementById('input-kost-id').value = '';
+                toggleTenantInput();
+            } else if (mode === 'edit') {
+                document.getElementById('modal-kost-title').innerText = 'Update Data Kost';
+                document.getElementById('input-kost-id').value = data.id_kost;
+
+                 document.getElementById('input-kost-name').value =
+                    data.nama_kos;
+
+                 document.getElementById('input-kost-price').value =
+                    data.harga_bulan;
+
+                 document.getElementById('input-kost-status').value =
+                    data.tipe_kos;
+                
+                toggleTenantInput();
+                if(data.status === 'Disewa') document.getElementById('input-kost-tenant').value = data.tenant;
+            }
+            toggleModal('modal-kost');
+        }
+
+        function toggleTenantInput() {
+            const status = document.getElementById('input-kost-status').value;
+            const tenantContainer = document.getElementById('tenant-input-container');
+            const tenantInput = document.getElementById('input-kost-tenant');
+            
+            if(status === 'Disewa') {
+                tenantContainer.classList.remove('hidden');
+                tenantInput.setAttribute('required', 'true');
+            } else {
+                tenantContainer.classList.add('hidden');
+                tenantInput.removeAttribute('required');
+                tenantInput.value = '';
+            }
+        }
+
+        window.onload = () => {
+            fetchProfile();
+            fetchKosts();
+        };
+    </script>
+</body>
+</html>

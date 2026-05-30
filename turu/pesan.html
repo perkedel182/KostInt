@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Pemesanan Pickup</title>
+    <link rel="stylesheet" href="css/pesan.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <main class="container">
+        <h1>Formulir Pemesanan Pickup</h1>
+
+        <div class="form-card">
+            <h2>Pesan Layanan Pickup Anda</h2>
+
+            <form action="#">
+                <div class="form-group">
+                    <label for="pickup-location">Lokasi Penjemputan</label>
+                    <div class="input-with-icon">
+                        <span class="icon">📍</span>
+                        <input type="text" id="pickup-location" placeholder="Masukkan alamat penjemputan">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="destination">Lokasi Tujuan</label>
+                    <div class="input-with-icon">
+                        <span class="icon">📍</span>
+                        <input type="text" id="destination" placeholder="Masukkan alamat tujuan">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="pickup-date">Tanggal Pickup</label>
+                        <input type="date" id="pickup-date">
+                    </div>
+                    <div class="form-group">
+                        <label for="pickup-time">Waktu Pickup</label>
+                        <input type="time" id="pickup-time">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="vehicle-type">Jenis Kendaraan yang Dibutuhkan</label>
+                    <div class="input-with-icon">
+                        <span class="icon">🚚</span>
+                        <input type="text" id="vehicle-type" placeholder="Contoh: Van Kecil, Truk Sedang">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Catatan/Permintaan Khusus (Opsional)</label>
+                    <textarea id="notes" rows="4" placeholder="Contoh: Ada barang pecah belah, perlu bantuan angkat."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Kirim Permintaan</button>
+
+            </form>
+        </div>
+    </main>
+
+</body>
+</html>

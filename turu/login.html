@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - KostInt</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+    <div class="auth-container">
+        <div class="auth-header">
+            <h2>Selamat Datang! 👋</h2>
+            <p>Silakan login untuk masuk ke KostInt</p>
+        </div>
+
+        <form id="form-login">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" name="username" placeholder="Masukkan username Anda" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" name="password" id="pw-input" placeholder="Masukkan password Anda" required>
+            </div>
+
+            <div class="input-group">
+                <label>Masuk Sebagai</label>
+                <select name="role" required>
+                    <option value="" disabled selected>-- Pilih Peran Anda --</option>
+                    <option value="penyewa">Penyewa / Pencari Kos</option>
+                    <option value="pemilik">Pemilik Kos</option>
+                </select>
+            </div>
+
+            <div style="margin-bottom: 20px; font-size: 13px;">
+                <input type="checkbox" id="show-pw" onclick="togglePassword()"> 
+                <label for="show-pw">Tampilkan Password</label>
+            </div>
+
+            <button type="submit" class="btn-submit" id="btn-login">Masuk Sekarang</button>
+        </form>
+
+        <div class="auth-footer">
+            Belum punya akun? <a href="register.html">Daftar di sini</a>
+        </div>
+    </div>
+
+    <script>
+        // Fitur Tampilkan Password (bawaan dari kode lu)
+        function togglePassword() {
+            var x = document.getElementById("pw-input");
+            if (x.type === "password") {
+                x.type = "text";
+            } else {
+                x.type = "password";
+            }
+        }
+
+        // Fitur API Login
+        const formLogin = document.getElementById('form-login');
+        const btnLogin = document.getElementById('btn-login');
+
+        formLogin.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            btnLogin.innerText = 'Mengecek Data...';
+            btnLogin.disabled = true;
+
+            const formData = new FormData(formLogin);
+
+            // Tembak ke API backend
+            fetch('php/api_login.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'sukses') {
+                    alert(data.pesan);
+                    // Pindah halaman sesuai instruksi API
+                    window.location.href = data.redirect; 
+                } else {
+                    alert('Gagal: ' + data.pesan);
+                    btnLogin.innerText = 'Masuk Sekarang';
+                    btnLogin.disabled = false;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Terjadi kesalahan koneksi. (Buka F12 -> Network untuk cek detailnya)');
+                btnLogin.innerText = 'Masuk Sekarang';
+                btnLogin.disabled = false;
+            });
+        });
+    </script>
+</body>
+</html>
